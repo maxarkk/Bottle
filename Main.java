@@ -11,7 +11,7 @@ public class Main {
             Scanner line = new Scanner(input.nextLine());
             Bottle bottle = new Bottle(line.nextInt());
 
-            while (line.hasNextDouble()) {
+            while (line.hasNextInt()) {
                 bottle.updateAmount(line.nextInt());
             }
 
