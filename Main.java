@@ -1,18 +1,25 @@
-public class Main {
-    public static void main(String[] args) {
-        double amt;
-        Bottle water = new Bottle(1000.0);
-        amt = water.updateAmount(400.0);
-        System.out.println(amt);
-        amt = water.updateAmount(100.0);
-        System.out.println(amt);
-        amt = water.updateAmount(300.0);
-        System.out.println(amt);
+import java.util.Scanner;
+import java.io.File;
+import java.io.FileNotFoundException;
 
-        Bottle shampoo = new Bottle(40.0);
-        amt = shampoo.updateAmount(30.0);
-        System.out.println(amt);
-        amt = shampoo.updateAmount(1.0);
-        System.out.println(amt);
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner input = new Scanner(new File("bottles.txt"));
+        int total = 0;
+
+        while (input.hasNextLine()) {
+            Scanner line = new Scanner(input.nextLine());
+            Bottle bottle = new Bottle(line.nextInt());
+
+            while (line.hasNextDouble()) {
+                bottle.updateAmount(line.nextInt());
+            }
+
+            total += bottle.getAmount();
+            line.close();
+        }
+
+        input.close();
+        System.out.println(total);
     }
 }
